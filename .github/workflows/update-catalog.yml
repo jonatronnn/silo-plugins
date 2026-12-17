@@ -1,0 +1,30 @@
+name: Update catalog
+
+# Rebuilds catalog.json from every plugin listed in sources.txt. Runs every
+# hour, whenever sources.txt changes, and on demand (Actions > Update catalog >
+# Run workflow). No tokens needed: it only reads each plugin's public catalog.
+on:
+  schedule:
+    - cron: "17 * * * *"
+  push:
+    branches: [main]
+    paths: [sources.txt, scripts/merge.py]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: update-catalog
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/merge.py
+      - name: Commit if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add catalog.json
+          git diff --cached --quiet || { git commit -m "Update catalog"; git push; }
