@@ -1,3 +1,4 @@
 # One plugin catalog per line: the raw address of a plugin repo's catalog.json.
 # The Update catalog workflow merges them all into catalog.json.
 https://raw.githubusercontent.com/jonatronnn/silo-extra-ratings/main/catalog.json
+https://raw.githubusercontent.com/jonatronnn/silo-plugin-grabnext/main/index.json

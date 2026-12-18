@@ -18,6 +18,7 @@ offers new releases as updates.
 | Plugin | What it does |
 | --- | --- |
 | [Extra Ratings](https://github.com/jonatronnn/silo-extra-ratings) | Adds Metacritic, Letterboxd and Trakt ratings to movies and shows. |
+| [GrabNext](https://github.com/jonatronnn/silo-plugin-grabnext) | Has Sonarr grab the next season when you near the end of the current one. |
 
 ## How it works
 
